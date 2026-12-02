@@ -22,10 +22,12 @@ where py >nul 2>nul
 if errorlevel 1 goto NO_PY_LAUNCHER
 
 set "PYTHON_CMD=py -3.12"
+set "PYTHONW_CMD=pyw -3.12"
 %PYTHON_CMD% --version >nul 2>nul
 if not errorlevel 1 goto CHECK_PYTHON
 
 set "PYTHON_CMD=py -3.11"
+set "PYTHONW_CMD=pyw -3.11"
 %PYTHON_CMD% --version >nul 2>nul
 if not errorlevel 1 goto CHECK_PYTHON
 
@@ -73,20 +75,22 @@ echo  ------------------------------------------------------------------------
 echo    STARTING IMAGE TO CLIPBOARD OCR
 echo  ------------------------------------------------------------------------
 echo.
-echo    Opening the OCR app in its own process and console window.
-echo    You can close this setup window after the app starts.
+echo    The OCR app will open without a console window.
+echo    You can close this CMD window after launch.
+echo    Startup errors will be saved in error.log.
 echo.
 
-start "ImageToClipboardOCR" %PYTHON_CMD% "%~dp0image_to_clipboard_ocr.py"
+start "" %PYTHONW_CMD% "%~dp0launcher.py"
 if errorlevel 1 (
     echo  [ERROR] Windows could not start the OCR application.
     goto FAILED
 )
 
-echo  [OK] Launch request sent to Windows.
-echo  [INFO] Look for the ImageToClipboardOCR app window.
+echo  [OK] Launch request sent.
+echo  [INFO] Look for the ImageToClipboardOCR window.
+echo  [INFO] If it does not appear, check error.log in this folder.
 echo.
-echo  This setup window can now be closed safely.
+echo  Closing this CMD window will NOT close the OCR app.
 echo.
 pause
 exit /b 0
