@@ -12,12 +12,10 @@ where py >nul 2>nul
 if errorlevel 1 goto NO_PY_LAUNCHER
 
 set "PYTHON_CMD=py -3.12"
-set "PYTHONW_CMD=pyw -3.12"
 %PYTHON_CMD% --version >nul 2>nul
 if not errorlevel 1 goto CHECK_PYTHON
 
 set "PYTHON_CMD=py -3.11"
-set "PYTHONW_CMD=pyw -3.11"
 %PYTHON_CMD% --version >nul 2>nul
 if not errorlevel 1 goto CHECK_PYTHON
 
@@ -68,11 +66,19 @@ if errorlevel 1 (
 )
 
 echo.
-echo Launching ImageToClipboardOCR...
-start "" %PYTHONW_CMD% "%~dp0image_to_clipboard_ocr.py"
-if errorlevel 1 (
-    echo Could not launch the app. Try running this file again.
-    pause
-    exit /b 1
+echo Starting ImageToClipboardOCR...
+echo The console will remain open so startup errors are visible.
+echo Close the OCR app normally when finished.
+echo.
+%PYTHON_CMD% "%~dp0image_to_clipboard_ocr.py"
+set "APP_EXIT_CODE=%ERRORLEVEL%"
+
+echo.
+if not "%APP_EXIT_CODE%"=="0" (
+    echo ImageToClipboardOCR closed with error code %APP_EXIT_CODE%.
+) else (
+    echo ImageToClipboardOCR has closed.
 )
-exit /b 0
+echo.
+pause
+exit /b %APP_EXIT_CODE%
