@@ -4,12 +4,14 @@ A small Windows desktop utility that captures a screenshot, lets you select a sc
 
 ## How to use
 
-1. Install Python 3.11 or newer from [python.org](https://www.python.org/downloads/). During installation, enable **Add Python to PATH**.
+1. Install **Python 3.11 or Python 3.12 (64-bit)** from [python.org](https://www.python.org/downloads/). During installation, include the **Python Launcher**.
 2. Download this repository or clone it.
-3. Double-click `RUN.bat`. It checks Python and pip, installs the required packages, and launches the app.
+3. Double-click `RUN.bat`. It selects Python 3.12 when available, falls back to Python 3.11, checks pip, installs the required packages, and launches the app.
 4. Click **START SELECTION**.
 5. Drag a rectangle around the number(s) you want to copy. Press **Esc** to cancel.
 6. Recognized numbers are copied to the clipboard. Paste them wherever you need them.
+
+> Python 3.15 is not currently supported by the `rapidocr-onnxruntime` dependency. The launcher intentionally does not select Python 3.15.
 
 ## Number-only output
 
@@ -18,7 +20,7 @@ The tool filters OCR text to numeric tokens, including optional minus/plus signs
 ## Requirements
 
 - Windows
-- Python 3.11 or newer
+- Python 3.11 or 3.12
 - Pillow
 - RapidOCR ONNX Runtime
 - NumPy
