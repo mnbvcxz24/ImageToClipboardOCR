@@ -22,16 +22,13 @@ where py >nul 2>nul
 if errorlevel 1 goto NO_PY_LAUNCHER
 
 set "PYTHON_CMD=py -3.12"
-set "PYTHONW_CMD=pyw -3.12"
 %PYTHON_CMD% --version >nul 2>nul
 if not errorlevel 1 goto CHECK_PYTHON
 
 set "PYTHON_CMD=py -3.11"
-set "PYTHONW_CMD=pyw -3.11"
 %PYTHON_CMD% --version >nul 2>nul
 if not errorlevel 1 goto CHECK_PYTHON
 
-echo.
 echo  [ERROR] Compatible Python was not found.
 echo          This app requires Python 3.11 or 3.12.
 echo          Python 3.15 is not supported by the current RapidOCR dependency.
@@ -76,26 +73,20 @@ echo  ------------------------------------------------------------------------
 echo    STARTING IMAGE TO CLIPBOARD OCR
 echo  ------------------------------------------------------------------------
 echo.
-echo    The OCR app will run independently in the background.
-echo    You can close this launcher window without closing the OCR app.
+echo    Opening the OCR app in its own process and console window.
+echo    You can close this setup window after the app starts.
 echo.
 
-where pyw >nul 2>nul
-if errorlevel 1 (
-    echo  [ERROR] Python windowless launcher (pyw) was not found.
-    echo          Repair or reinstall Python 3.11/3.12 with the Python Launcher.
-    goto FAILED
-)
-
-start "" %PYTHONW_CMD% "%~dp0image_to_clipboard_ocr.py"
+start "ImageToClipboardOCR" %PYTHON_CMD% "%~dp0image_to_clipboard_ocr.py"
 if errorlevel 1 (
     echo  [ERROR] Windows could not start the OCR application.
     goto FAILED
 )
 
-echo  [OK] Launch command sent. The OCR app is running independently.
+echo  [OK] Launch request sent to Windows.
+echo  [INFO] Look for the ImageToClipboardOCR app window.
 echo.
-echo  You may close this CMD window now.
+echo  This setup window can now be closed safely.
 echo.
 pause
 exit /b 0
